@@ -1,0 +1,120 @@
+
+    <!DOCTYPE html>
+    <html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>2025 年度审计报告</title>
+        <style>
+            body {
+                background-color: #0d1117; /* 暗黑背景 */
+                color: #00ff41; /* 经典的黑客绿 */
+                font-family: 'Courier New', Courier, monospace;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                min-height: 100vh;
+                margin: 0;
+                padding: 20px;
+            }
+            .container {
+                width: 100%;
+                max-width: 600px;
+                border: 1px solid #30363d;
+                padding: 20px;
+                box-shadow: 0 0 20px rgba(0, 255, 65, 0.1);
+                background-color: #161b22;
+            }
+            .header {
+                border-bottom: 2px dashed #30363d;
+                padding-bottom: 10px;
+                margin-bottom: 20px;
+                text-align: center;
+                font-weight: bold;
+                font-size: 1.2em;
+            }
+            .content {
+                line-height: 1.8;
+                white-space: pre-wrap; /* 保留换行 */
+            }
+            .cursor {
+                display: inline-block;
+                width: 8px;
+                height: 15px;
+                background-color: #00ff41;
+                animation: blink 1s infinite;
+                vertical-align: middle;
+            }
+            @keyframes blink {
+                0%, 100% { opacity: 1; }
+                50% { opacity: 0; }
+            }
+            .stamp {
+                margin-top: 30px;
+                border: 2px solid #00ff41;
+                color: #00ff41;
+                display: inline-block;
+                padding: 5px 10px;
+                transform: rotate(-5deg);
+                font-weight: bold;
+                opacity: 0; /* 初始隐藏 */
+                animation: stamp-in 0.5s forwards;
+                animation-delay: 6s; /* 等文字打完再盖章 */
+            }
+            @keyframes stamp-in {
+                from { opacity: 0; transform: scale(2) rotate(-5deg); }
+                to { opacity: 1; transform: scale(1) rotate(-5deg); }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <div class="header">INDEPENDENT AUDITOR'S REPORT</div>
+            <div class="content" id="typewriter"></div>
+            <div class="cursor"></div>
+            <div style="text-align: right;">
+                <div class="stamp">UNQUALIFIED OPINION<br>(无保留意见)</div>
+            </div>
+        </div>
+
+        <script>
+            const text = `致: 亲爱的朋友 (Client)
+
+审计意见 (Opinion):
+我们审计了你 2025 年度的生活财务报表。
+
+我们认为，除 "偶尔熬夜" 这一非重大错报外，你的 2025 年度报表在所有重大方面公允反映了你的努力与成长。
+
+会计分录调整建议 (Adjustments):
+借 (Dr):  未来一年的好运 (Good Luck)
+借 (Dr):  数不清的快乐 (Happiness)
+    贷 (Cr):  所有的焦虑 (Anxiety)
+    贷 (Cr):  所有的水逆 (Bad Luck)
+
+摘要: 将过往清零，确认 "好运" 为永久性资产。
+
+持续经营能力 (Going Concern):
+经评估，我们确信你拥有强大的核心竞争力，未来前景一片光明。
+
+Merry Christmas & Happy New Year!`;
+
+            let i = 0;
+            const speed = 50; // 打字速度
+            const target = document.getElementById("typewriter");
+
+            function typeWriter() {
+                if (i < text.length) {
+                    target.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, speed);
+                } else {
+                    document.querySelector('.cursor').style.display = 'none';
+                }
+            }
+
+            // 启动打字机
+            typeWriter();
+        </script>
+    </body>
+    </html>
+    
